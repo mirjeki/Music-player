@@ -799,13 +799,21 @@ public class MainActivity : Activity
         btnPlay.ContentDescription = player.State == PlayState.Playing ? "Pause" : "Play";
 
         var accent = GetColor(Resource.Color.accent);
-        btnShuffle.SetColorFilter(player.Shuffle ? new Color(accent) : Color.Argb(110, 255, 255, 255));
+        SetToggle(btnShuffle, player.Shuffle, accent);
         btnRepeat.SetImageResource(player.Repeat == RepeatMode.One ? Resource.Drawable.ic_repeat_one : Resource.Drawable.ic_repeat);
-        btnRepeat.SetColorFilter(player.Repeat != RepeatMode.Off ? new Color(accent) : Color.Argb(110, 255, 255, 255));
+        SetToggle(btnRepeat, player.Repeat != RepeatMode.Off, accent);
 
         if (mode == Mode.Queue && adapter.Items.Count != player.Queue.Count) Refresh();
         else RefreshHighlights();
         UpdateProgress();
+    }
+
+    /// <summary>On = accent colour; off = dimmed white.</summary>
+    static void SetToggle(ImageButton button, bool on, int accent)
+    {
+        if (on) button.SetColorFilter(new Color(accent));
+        else button.ClearColorFilter();
+        button.ImageAlpha = on ? 255 : 90;
     }
 
     void UpdateProgress()
