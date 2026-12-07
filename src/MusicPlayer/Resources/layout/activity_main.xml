@@ -1,0 +1,150 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="@color/background">
+
+  <!-- Tabs -->
+  <LinearLayout
+      android:layout_width="match_parent"
+      android:layout_height="wrap_content"
+      android:orientation="horizontal"
+      android:background="@color/surface">
+    <Button android:id="@+id/tabBrowse" style="@style/TabButton" android:text="Folders" />
+    <Button android:id="@+id/tabPlaylists" style="@style/TabButton" android:text="Playlists" />
+    <Button android:id="@+id/tabQueue" style="@style/TabButton" android:text="Now playing" />
+  </LinearLayout>
+
+  <!-- Header: back, title, action, menu -->
+  <LinearLayout
+      android:layout_width="match_parent"
+      android:layout_height="48dp"
+      android:orientation="horizontal"
+      android:gravity="center_vertical">
+    <ImageButton
+        android:id="@+id/btnUp"
+        android:layout_width="48dp"
+        android:layout_height="48dp"
+        android:src="@drawable/ic_arrow_back"
+        android:background="?android:attr/selectableItemBackgroundBorderless"
+        android:contentDescription="Back" />
+    <TextView
+        android:id="@+id/headerTitle"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:paddingStart="8dp"
+        android:ellipsize="start"
+        android:singleLine="true"
+        android:textSize="15sp"
+        android:textColor="?android:attr/textColorSecondary" />
+    <Button
+        android:id="@+id/headerAction"
+        android:layout_width="wrap_content"
+        android:layout_height="48dp"
+        style="@android:style/Widget.Material.Button.Borderless.Colored"
+        android:textAllCaps="false" />
+    <ImageButton
+        android:id="@+id/headerMenu"
+        android:layout_width="48dp"
+        android:layout_height="48dp"
+        android:src="@drawable/ic_more"
+        android:background="?android:attr/selectableItemBackgroundBorderless"
+        android:contentDescription="More options" />
+  </LinearLayout>
+
+  <FrameLayout
+      android:layout_width="match_parent"
+      android:layout_height="0dp"
+      android:layout_weight="1">
+    <ListView
+        android:id="@+id/list"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:fastScrollEnabled="true"
+        android:divider="@null" />
+    <TextView
+        android:id="@+id/emptyText"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:gravity="center"
+        android:padding="32dp"
+        android:textColor="?android:attr/textColorSecondary"
+        android:visibility="gone" />
+  </FrameLayout>
+
+  <!-- Player bar -->
+  <LinearLayout
+      android:layout_width="match_parent"
+      android:layout_height="wrap_content"
+      android:orientation="vertical"
+      android:background="@color/surface"
+      android:paddingTop="8dp">
+    <TextView
+        android:id="@+id/nowTitle"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:paddingStart="16dp"
+        android:paddingEnd="16dp"
+        android:singleLine="true"
+        android:ellipsize="marquee"
+        android:marqueeRepeatLimit="marquee_forever"
+        android:textSize="16sp"
+        android:textColor="?android:attr/textColorPrimary"
+        android:text="Nothing playing" />
+    <TextView
+        android:id="@+id/nowSubtitle"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:paddingStart="16dp"
+        android:paddingEnd="16dp"
+        android:singleLine="true"
+        android:ellipsize="end"
+        android:textSize="13sp"
+        android:textColor="@color/text_secondary" />
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:paddingStart="12dp"
+        android:paddingEnd="12dp">
+      <TextView
+          android:id="@+id/posText"
+          android:layout_width="wrap_content"
+          android:layout_height="wrap_content"
+          android:minWidth="44dp"
+          android:textSize="12sp"
+          android:text="0:00" />
+      <SeekBar
+          android:id="@+id/seek"
+          android:layout_width="0dp"
+          android:layout_height="wrap_content"
+          android:layout_weight="1"
+          android:paddingTop="12dp"
+          android:paddingBottom="12dp" />
+      <TextView
+          android:id="@+id/durText"
+          android:layout_width="wrap_content"
+          android:layout_height="wrap_content"
+          android:minWidth="44dp"
+          android:gravity="end"
+          android:textSize="12sp"
+          android:text="0:00" />
+    </LinearLayout>
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:paddingBottom="4dp">
+      <ImageButton android:id="@+id/btnShuffle" style="@style/ControlButton" android:src="@drawable/ic_shuffle" android:contentDescription="Shuffle" />
+      <ImageButton android:id="@+id/btnPrev" style="@style/ControlButton" android:src="@drawable/ic_prev" android:contentDescription="Previous track" />
+      <ImageButton android:id="@+id/btnStop" style="@style/ControlButton" android:src="@drawable/ic_stop" android:contentDescription="Stop" />
+      <ImageButton android:id="@+id/btnPlay" style="@style/ControlButton" android:src="@drawable/ic_play" android:contentDescription="Play / pause" />
+      <ImageButton android:id="@+id/btnNext" style="@style/ControlButton" android:src="@drawable/ic_next" android:contentDescription="Next track" />
+      <ImageButton android:id="@+id/btnRepeat" style="@style/ControlButton" android:src="@drawable/ic_repeat" android:contentDescription="Repeat" />
+    </LinearLayout>
+  </LinearLayout>
+</LinearLayout>
